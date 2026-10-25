@@ -1,58 +1,61 @@
+
 /* =========================
    RESET
 ========================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html,
-body{
-    width:100%;
-    height:100%;
+html {
+    width: 100%;
+    min-height: 100%;
 }
 
-body{
-    overflow:hidden;
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-    font-family:
-    "Segoe UI",
-    Arial,
-    sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
 
-    background:
-    radial-gradient(
+    background: radial-gradient(
         circle at center,
         #ffddea 0%,
         #ffc4dc 35%,
         #ff9fc3 70%,
         #f782ad 100%
     );
-
-    color:white;
 }
-
 
 /* =========================
    CINEMATIC INTRO
 ========================= */
 
-.intro{
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
 
-    position:fixed;
-    inset:0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    z-index:100;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
+    padding: 24px 18px;
+    overflow: hidden;
+    text-align: center;
 
-    background:
-    radial-gradient(
+    background: radial-gradient(
         circle at center,
         #ffe8f1 0%,
         #ffc9df 40%,
@@ -65,627 +68,576 @@ body{
         transform 1.3s ease;
 }
 
-.intro.hide{
-
-    opacity:0;
-
-    transform:
-        scale(1.12);
-
-    pointer-events:none;
+.intro.hide {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
 }
-
 
 /* الضوء */
 
-.glow{
+.glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
 
-    position:absolute;
+    width: min(65vw, 500px);
+    height: min(65vw, 500px);
 
-    width:65vw;
-    height:65vw;
+    border-radius: 50%;
+    background: white;
+    filter: blur(100px);
+    opacity: .22;
 
-    max-width:500px;
-    max-height:500px;
-
-    border-radius:50%;
-
-    background:white;
-
-    filter:blur(100px);
-
-    opacity:.22;
-
+    transform: translate(-50%, -50%);
+    pointer-events: none;
 }
-
 
 /* النص */
 
-.intro-text{
+.intro-text {
+    position: relative;
+    z-index: 1;
 
-    position:relative;
-    top: -50px;
-    font-size:
-        clamp(14px,4vw,20px);
+    width: 100%;
+    max-width: 500px;
 
-    letter-spacing:
-        clamp(2px,1vw,5px);
+    font-size: clamp(14px, 4vw, 20px);
+    letter-spacing: clamp(1px, 1vw, 5px);
+    line-height: 1.8;
 
-    opacity:.8;
+    opacity: .8;
+    margin-bottom: 18px;
+    text-align: center;
 
-    margin-bottom:25px;
+    overflow-wrap: anywhere;
 
-    text-align:center;
-
-    animation:
-        fadeText 1.5s infinite alternate;
-        
+    animation: fadeText 1.5s ease-in-out infinite alternate;
 }
 
-
-@keyframes fadeText{
-
-    from{
-        opacity:.35;
+@keyframes fadeText {
+    from {
+        opacity: .35;
     }
 
-    to{
-        opacity:1;
+    to {
+        opacity: 1;
     }
-
 }
-
 
 /* الرقم */
 
 .number {
     position: relative;
+    z-index: 1;
+
+    display: block;
+    width: 100%;
+
     font-size: clamp(100px, 35vw, 160px);
     font-weight: 200;
-    line-height: 1;
-    text-shadow: 0 0 20px rgba(255,255,255,.9), 0 0 60px rgba(255,255,255,.5);
-    animation: numberIn .8s ease;
+    line-height: 1.1;
+    text-align: center;
+
+    color: white;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, .9),
+        0 0 60px rgba(255, 255, 255, .5);
+
+    animation: numberIn .8s ease both;
 }
 
 @keyframes numberIn {
-    0% { opacity: 0; transform: scale(1.8); filter: blur(15px); }
-    100% { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
-    100%{
-
-        opacity:1;
-
-        transform:
-            scale(1);
-
-        filter:blur(0);
-
+    0% {
+        opacity: 0;
+        transform: scale(1.8);
+        filter: blur(15px);
     }
 
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
 }
-
 
 /* =========================
    MAIN PAGE
 ========================= */
 
-.main{
+.main {
+    position: relative;
+    z-index: 5;
 
-    width:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    min-height:100vh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 
-    display:flex;
+    padding: 30px 18px;
 
-    align-items:center;
+    text-align: center;
 
-    justify-content:center;
-
-    text-align:center;
-
-    padding:
-        25px 18px;
-
-    opacity:0;
-
-    transform:
-        scale(.9);
+    opacity: 0;
+    transform: scale(.94);
 
     transition:
         opacity 1.4s ease,
         transform 1.4s ease;
-
-    position:relative;
-
-    z-index:5;
 }
 
-.main.show{
-
-    opacity:1;
-
-    transform:
-        scale(1);
+.main.show {
+    opacity: 1;
+    transform: scale(1);
 }
 
+/* الحاوية الرئيسية */
 
-.content{
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    width:100%;
+    width: 100%;
+    max-width: 550px;
+    min-width: 0;
 
-    max-width:550px;
+    margin-inline: auto;
+    text-align: center;
 }
 
+/* =========================
+   TITLE
+========================= */
 
-/* العنوان */
 h1 {
     position: relative;
+
+    display: block;
+    width: 100%;
+
     font-size: clamp(32px, 9vw, 50px);
-    top: -50px;
-    margin-bottom: 14px;
-    display: inline-block;
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    line-height: 1.5;
 
-background: linear-gradient(90deg, #ee3c7d 0%, #ff92ba 50%, #ff6da3 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-text-shadow: 0 0 8px #f4afc7, 0 0 18px #ffa2c1;
-font-family:  'Amiri', serif;
+    margin: 0 0 14px;
+    text-align: center;
+
+    background: linear-gradient(
+        90deg,
+        #ee3c7d 0%,
+        #ff92ba 50%,
+        #ff6da3 100%
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    filter: drop-shadow(0 0 8px rgba(244, 175, 199, .65));
+
+    overflow-wrap: anywhere;
 }
 
-        
-        
-        
-/* الجملة */
+/* =========================
+   SUBTITLE
+========================= */
 
-.subtitle{
+.subtitle {
+    width: 100%;
 
-    font-size:
-        clamp(16px,5vw,21px);
+    font-size: clamp(16px, 5vw, 21px);
+    line-height: 1.6;
 
-    margin-bottom:30px;
-
-    line-height:1.6;
+    margin-bottom: 30px;
+    text-align: center;
 }
-
 
 /* =========================
    PINK GIFT
 ========================= */
 
-.gift-area{
+.gift-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    width:100%;
+    width: 100%;
+    max-width: 100%;
 
-    display:flex;
+    padding: 15px 10px;
 
-    flex-direction:column;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 
-    align-items:center;
-
-    justify-content:center;
-
-    cursor:pointer;
-
-    user-select:none;
-
-    -webkit-tap-highlight-color:
-        transparent;
-
-    padding:
-        15px 10px;
+    text-align: center;
 }
-
 
 /* الصندوق */
 
-.gift-box{
+.gift-box {
+    position: relative;
 
-    position:relative;
+    flex-shrink: 0;
 
-    width:
-        min(48vw,180px);
+    width: min(48vw, 180px);
+    height: min(40vw, 150px);
 
-    height:
-        min(40vw,150px);
+    min-width: 135px;
+    min-height: 115px;
 
-    min-width:135px;
+    margin: 10px auto 0;
 
-    min-height:115px;
+    filter: drop-shadow(
+        0 18px 20px rgba(130, 40, 80, .25)
+    );
 
-    margin:
-        10px auto 0;
+    animation: giftFloat 2s ease-in-out infinite;
 
-    filter:
-        drop-shadow(
-            0 18px 20px
-            rgba(130,40,80,.25)
-        );
-
-    animation:
-        giftFloat 2s ease-in-out infinite;
-
-    transition:
-        transform .5s ease;
+    transition: transform .5s ease;
 }
-
 
 /* جسم الصندوق */
 
-.box-body{
+.box-body {
+    position: absolute;
 
-    position:absolute;
+    bottom: 0;
+    left: 8%;
 
-    bottom:0;
+    width: 84%;
+    height: 70%;
 
-    left:8%;
+    border-radius: 7px 7px 15px 15px;
 
-    width:84%;
-
-    height:70%;
-
-    border-radius:
-        7px 7px 15px 15px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ffc8df 0%,
-            #ff9fc3 45%,
-            #ff7eae 100%
-        );
+    background: linear-gradient(
+        135deg,
+        #ffc8df 0%,
+        #ff9fc3 45%,
+        #ff7eae 100%
+    );
 
     box-shadow:
-
-        inset 7px 0 14px
-        rgba(255,255,255,.28),
-
-        inset -8px 0 14px
-        rgba(150,30,80,.12);
+        inset 7px 0 14px rgba(255, 255, 255, .28),
+        inset -8px 0 14px rgba(150, 30, 80, .12);
 }
-
 
 /* الغطاء */
 
-.lid{
+.lid {
+    position: absolute;
 
-    position:absolute;
+    top: 14%;
+    left: 3%;
 
-    top:14%;
+    width: 94%;
+    height: 28%;
 
-    left:3%;
+    border-radius: 9px;
 
-    width:94%;
+    background: linear-gradient(
+        135deg,
+        #ffe0ed,
+        #ff9fc4
+    );
 
-    height:28%;
+    z-index: 3;
 
-    border-radius:9px;
+    box-shadow: 0 7px 12px rgba(120, 30, 70, .2);
 
-    background:
-        linear-gradient(
-            135deg,
-            #ffe0ed,
-            #ff9fc4
-        );
-
-    z-index:3;
-
-    box-shadow:
-        0 7px 12px
-        rgba(120,30,70,.2);
-
-    transition:
-        transform .8s
-        cubic-bezier(.2,.8,.2,1);
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1);
 }
-
 
 /* الشريط على الغطاء */
 
-.ribbon{
+.ribbon {
+    position: absolute;
 
-    position:absolute;
+    top: 0;
+    left: 40%;
 
-    left:40%;
+    width: 20%;
+    height: 100%;
 
-    top:0;
-
-    width:20%;
-
-    height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            #fff5fa,
-            #ffd5e6,
-            #fff5fa
-        );
+    background: linear-gradient(
+        90deg,
+        #fff5fa,
+        #ffd5e6,
+        #fff5fa
+    );
 }
-
 
 /* الشريط على الجسم */
 
-.ribbon-vertical{
+.ribbon-vertical {
+    position: absolute;
 
-    position:absolute;
+    top: 0;
+    left: 40%;
 
-    left:40%;
+    width: 20%;
+    height: 100%;
 
-    top:0;
-
-    width:20%;
-
-    height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            #fff5fa,
-            #ffd5e6,
-            #fff5fa
-        );
+    background: linear-gradient(
+        90deg,
+        #fff5fa,
+        #ffd5e6,
+        #fff5fa
+    );
 }
-
 
 /* فتح الغطاء */
 
-.gift-area.open .lid{
-
-    transform:
-        translateY(-55px)
-        rotate(-7deg);
+.gift-area.open .lid {
+    transform: translateY(-55px) rotate(-7deg);
 }
-
 
 /* تكبير الصندوق */
 
-.gift-area.open .gift-box{
-
-    animation:none;
-
-    transform:
-        scale(1.08);
-
-    transition:
-        transform .6s ease;
+.gift-area.open .gift-box {
+    animation: none;
+    transform: scale(1.08);
+    transition: transform .6s ease;
 }
 
+/* نص الهدية */
 
-/* النص */
+.gift-text {
+    width: 100%;
 
-.gift-text{
+    margin-top: 20px;
 
-    margin-top:20px;
+    font-size: clamp(16px, 4.5vw, 20px);
+    line-height: 1.6;
 
-    font-size:
-        clamp(16px,4.5vw,20px);
+    color: white;
 
-    color:white;
+    text-align: center;
 
-    text-shadow:
-        0 3px 10px
-        rgba(120,30,70,.25);
+    text-shadow: 0 3px 10px rgba(120, 30, 70, .25);
 }
-
 
 /* حركة الصندوق */
 
-@keyframes giftFloat{
-
-    0%,100%{
-
-        transform:
-            translateY(0)
-            rotate(-1deg);
-
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
     }
 
-    50%{
-
-        transform:
-            translateY(-10px)
-            rotate(1deg);
-
+    50% {
+        transform: translateY(-10px) rotate(1deg);
     }
-
 }
-
 
 /* =========================
    MESSAGE
 ========================= */
 
-.message{
+.message {
+    display: none;
 
-    display:none;
+    width: 100%;
+    max-width: 500px;
+    min-width: 0;
 
-    width:100%;
+    margin: 0 auto;
+    padding: 30px 22px;
 
-    max-width:500px;
+    border-radius: 30px;
 
-    padding:
-        30px 22px;
+    background: rgba(255, 255, 255, .22);
 
-    border-radius:30px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
-    background:
-        rgba(255,255,255,.22);
+    border: 1px solid rgba(255, 255, 255, .45);
 
-    backdrop-filter:
-        blur(20px);
+    box-shadow: 0 20px 60px rgba(120, 30, 70, .2);
 
-    -webkit-backdrop-filter:
-        blur(20px);
+    text-align: center;
 
-    border:
-        1px solid
-        rgba(255,255,255,.45);
-
-    box-shadow:
-        0 20px 60px
-        rgba(120,30,70,.2);
-
-    animation:
-        messageIn 1s ease;
+    overflow-wrap: anywhere;
 }
 
+/* عنوان الرسالة */
 
 .message h2 {
-    font-size: clamp(27px, 8vw, 36px);
-    margin-bottom: -20px;
-    /*text-shadow: 0 0 10px #fbc3d6, 0 0 20px #ff9fbf;*/
-    font-family:  'Lemonada', 'Aref Ruqaa', serif;
-    background: linear-gradient(90deg, #ff9dc0 0%, #ffd3e6 50%, #ec84aa 100%);
+    width: 100%;
+
+    font-size: clamp(25px, 7vw, 36px);
+    line-height: 1.7;
+    font-family: 'Amiri', serif;
+
+    margin: 0 0 10px;
+
+    background: linear-gradient(
+        90deg,
+        #ff9dc0 0%,
+        #ffd3e6 50%,
+        #ec84aa 100%
+    );
+
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+
+    overflow-wrap: anywhere;
 }
+
+/* نص الرسالة */
 
 .message p {
+    width: 100%;
+
     margin-top: 15px;
-    font-size: clamp(16px, 4.8vw, 20px);
-    line-height: 1;
-    white-space: pre-line;
+
+    font-size: clamp(17px, 4.8vw, 22px);
+    line-height: 1.65;
+
+    white-space: normal;
     overflow-wrap: anywhere;
-    font-family: 'Lateef', "Times New Roman", serif;
+    word-break: normal;
+
+    font-family: 'Lateef', 'Amiri', serif;
+
     color: #ffffff;
-    text-shadow:
-        0 3px 10px
-        rgba(120,30,70,.25);
+
+    text-shadow: 0 3px 10px rgba(120, 30, 70, .25);
 }
 
+/* أنيميشن الرسالة */
 
-@keyframes messageIn{
-
-    from{
-
-        opacity:0;
-
-        transform:
-            scale(.6)
-            translateY(30px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:
-            scale(1)
-            translateY(0);
-
-    }
-
+.message.show-message {
+    display: block;
+    animation: messageIn 1s ease both;
 }
 
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: scale(.6) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
 
 /* =========================
    HEARTS
 ========================= */
 
-.heart{
+.heart {
+    position: fixed;
 
-    position:fixed;
+    bottom: -50px;
 
-    bottom:-50px;
+    pointer-events: none;
+    z-index: 2;
 
-    pointer-events:none;
-
-    z-index:2;
-
-    animation:
-        heartFloat
-        linear forwards;
+    animation: heartFloat linear forwards;
 }
 
-
-@keyframes heartFloat{
-
-    0%{
-
-        transform:
-            translateY(0)
-            rotate(0deg);
-
-        opacity:0;
-
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
     }
 
-    15%{
-
-        opacity:1;
-
+    15% {
+        opacity: 1;
     }
 
-    100%{
-
-        transform:
-            translateY(-110vh)
-            rotate(360deg);
-
-        opacity:0;
-
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
     }
-
 }
-
 
 /* =========================
    SMALL PHONES
 ========================= */
 
-@media(max-width:380px){
-
-    .gift-box{
-
-        width:135px;
-        height:112px;
-
+@media (max-width: 380px) {
+    .main {
+        padding: 22px 14px;
     }
 
-    .gift-area.open .lid{
-
-        transform:
-            translateY(-43px)
-            rotate(-7deg);
-
+    h1 {
+        font-size: clamp(29px, 8.5vw, 36px);
+        margin-bottom: 10px;
     }
 
-    .subtitle{
-
-        margin-bottom:22px;
-
+    .gift-box {
+        width: 135px;
+        height: 112px;
     }
 
+    .gift-area.open .lid {
+        transform: translateY(-43px) rotate(-7deg);
+    }
+
+    .subtitle {
+        margin-bottom: 22px;
+    }
+
+    .message {
+        padding: 24px 16px;
+        border-radius: 24px;
+    }
+
+    .message h2 {
+        font-size: 27px;
+    }
+
+    .message p {
+        font-size: 19px;
+        line-height: 1.6;
+    }
 }
-
 
 /* =========================
-   TALL PHONES
+   SHORT SCREENS
 ========================= */
 
-@media(max-height:700px){
-
-    .main{
-
-        padding-top:10px;
-        padding-bottom:10px;
-
+@media (max-height: 700px) {
+    .main {
+        padding-top: 18px;
+        padding-bottom: 18px;
     }
 
-    h1{
-
-        margin-bottom:8px;
-
+    h1 {
+        margin-bottom: 8px;
     }
 
-    .subtitle{
-
-        margin-bottom:15px;
-
+    .subtitle {
+        margin-bottom: 15px;
     }
 
+    .intro {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .intro-text {
+        margin-bottom: 10px;
+    }
+
+    .number {
+        font-size: clamp(90px, 28vh, 140px);
+    }
 }
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
